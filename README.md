@@ -38,8 +38,17 @@ Arquitectura, fuentes de datos y fases: **[PLAN.md](PLAN.md)**.
 
 ## Regenerar el mapa
 
-Llega en la v0.2 (`tools/`). Necesita acceso a `overpass-api.de` (o `download.geofabrik.de`), `www.geo.euskadi.eus`
-y, opcionalmente, `geo.bizkaia.eus`. Si no hay red, el pipeline acepta archivos descargados a mano en `tools/input/`.
+```bash
+# 1) Datos de OpenStreetMap (API oficial, por recuadros) → tools/cache/
+NODE_USE_ENV_PROXY=1 npx tsx tools/fetch-osm.ts -2.8440 43.2290 -2.8360 43.2332 elexalde
+# 2) Zona del mundo → public/world/elexalde.json
+npx tsx tools/build-chunk.ts elexalde public/world/elexalde.json -300 -210 300 210
+# 3) Terreno real (8×8 km, paso 20 m) → public/world/terrain.bin/.json
+npx tsx tools/fetch-terrain.ts 4000 20 public/world/terrain
+```
+
+Si la descarga automática falla, deja un `.osm` exportado a mano en `tools/input/` con el mismo prefijo.
+Prueba de estilo: `/estilo.html`.
 
 ## Licencias
 
@@ -47,6 +56,7 @@ y, opcionalmente, `geo.bizkaia.eus`. Si no hay red, el pipeline acepta archivos 
 - Arte 3D: original, generado por código. Ningún asset de otros juegos.
 - Personajes, bandas, comercios, empresas y marcas: **inventados**. Ningún personaje representa a una persona real.
 - Mapa: © colaboradores de **OpenStreetMap**, bajo **ODbL 1.0** (https://www.openstreetmap.org/copyright).
-- Terreno: **MDT del Gobierno Vasco / geoEuskadi**, CC BY 4.0.
+- Terreno (provisional): **AWS Terrain Tiles** (Terrarium, Open Data; en Europa derivado de EU-DEM/SRTM).
+- Terreno (objetivo): **MDT de 1 m del Gobierno Vasco / geoEuskadi**, CC BY 4.0.
 - Edificios (si se usa): **Catastro de Bizkaia**, Diputación Foral de Bizkaia (servicios INSPIRE).
 - three.js: MIT.

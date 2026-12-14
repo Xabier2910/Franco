@@ -10,7 +10,7 @@ export default defineConfig({
   build: {
     target: 'safari15',
     chunkSizeWarningLimit: 1200,
-    rollupOptions: { output: { manualChunks: (id: string) => (id.includes('node_modules/three') ? 'three' : undefined) } },
+    rollupOptions: { input: { main: 'index.html', estilo: 'estilo.html' }, output: { manualChunks: (id: string) => (id.includes('node_modules/three') ? 'three' : undefined) } },
   },
   test: {
     environment: 'node',

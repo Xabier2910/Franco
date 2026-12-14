@@ -1,6 +1,6 @@
 {
   "name": "francotirador-galdakao",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Shooter 3D low-poly de francotirador e imperio de negocios en Galdakao (Bizkaia). Para Safari de iPad.",
   "scripts": {
     "dev": "vite",
@@ -14,8 +14,12 @@
     "three": "^0.187.0"
   },
   "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/pngjs": "^6.0.5",
     "@types/three": "^0.187.0",
     "fake-indexeddb": "^6.2.9",
+    "pngjs": "^7.0.0",
+    "tsx": "^4.23.16",
     "typescript": "^7.0.2",
     "vite": "^8.4.2",
     "vitest": "^5.1.2"
