@@ -92,8 +92,9 @@ const VIEWS: { name: string; pos: [number, number, number]; target: [number, num
   const s = shops.sort((a, b) => Math.hypot(a.x - pc[0], a.z - pc[1]) - Math.hypot(b.x - pc[0], b.z - pc[1]))[0] ?? chunk.pois[0];
   const f = s.facade!;
   const along = [-f.nz, f.nx];
-  VIEWS[2].pos = [f.x + f.nx * 9 + along[0] * 16, 2.4, f.z + f.nz * 9 + along[1] * 16];
-  VIEWS[2].target = [f.x - along[0] * 6, 3, f.z - along[1] * 6];
+  const street = VIEWS.find((v) => v.name === 'Calle')!;
+  street.pos = [f.x + f.nx * 9 + along[0] * 16, 2.4, f.z + f.nz * 9 + along[1] * 16];
+  street.target = [f.x - along[0] * 6, 3, f.z - along[1] * 6];
 }
 const orbit = { yaw: 0, pitch: 0, dist: 1, target: lookAt.clone() };
 function setView(i: number) {
