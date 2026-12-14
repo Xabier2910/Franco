@@ -4,7 +4,7 @@ Shooter 3D low-poly por niveles: eres un francotirador a sueldo que vuelve al ne
 en un mundo abierto que reproduce Galdakao (Bizkaia), con un imperio de casas, coches y negocios tapadera.
 Hecho para **Safari de iPad, en horizontal y táctil**.
 
-**▶ Jugar:** https://xabier2910.github.io/franco/
+**▶ Jugar:** https://xabier2910.github.io/Franco/
 
 Consejo en iPad: en Safari, *Compartir → Añadir a pantalla de inicio* para jugarlo a pantalla completa.
 

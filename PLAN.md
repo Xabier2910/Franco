@@ -21,7 +21,7 @@ ni inspector. Lo que más pesa en un iPad es la memoria y el número de *draw ca
 (geometrías fusionadas por tesela, instancing, un único material toon por paleta, texturas mínimas) y el bundle
 inicial es 4–6 veces menor, que en Safari con datos móviles se nota en el primer arranque.
 
-Repositorio: `Xabier2910/franco` · Juego: https://xabier2910.github.io/franco/
+Repositorio: `Xabier2910/Franco` · Juego: https://xabier2910.github.io/Franco/
 
 Pila: **Vite + TypeScript + Three.js + Vitest**, despliegue con **GitHub Actions → GitHub Pages**.
 
